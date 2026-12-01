@@ -214,72 +214,44 @@ erDiagram
 
 ## Mathematical Formulation
 
-* **Tangential Radius** $r_{\text{tangent},i}$:
+- **Tangential Radius** $r_{\text{tangent},i}$:
 
 $$
-r_{\text{tangent},i}
-= \gamma \cdot \frac{1}{|\mathcal{E}_i|}
-\sum_{(v_i, v_j) \in \mathcal{E}_i} \|v_j-v_i\|_2,
-\qquad \gamma=0.7
+r_{\text{tangent},i} = \gamma \cdot \frac{1}{|\mathcal{E}_i|} \sum_{(v_i, v_j) \in \mathcal{E}_i} \|v_j - v_i\|_2, \qquad \gamma = 0.7
 $$
 
-* **Local Surface Curvature Score** $\kappa_{ij}$:
+- **Local Surface Curvature Score** $\kappa_{ij}$:
 
 $$
-\kappa_{ij}
-= \frac{|e_{ij}\cdot N_i|}
-{\|e_{ij}-(e_{ij}\cdot N_i)N_i\|_2+\epsilon},
-\qquad
-\alpha_i
-= \operatorname{clamp}\left(
-\frac{\max_j \kappa_{ij}}{K_{\max}},\;0,\;1
-\right)
+\kappa_{ij} = \frac{|e_{ij} \cdot N_i|}{\|e_{ij} - (e_{ij} \cdot N_i)N_i\|_2 + \epsilon}, \qquad \alpha_i = \mathrm{clamp}\left(\frac{\max_j \kappa_{ij}}{K_{\max}},\; 0,\; 1\right)
 $$
 
-* **Normal Radius & Inward Center Offset**:
+- **Normal Radius & Inward Center Offset**:
 
 $$
-r_{\text{normal},i}
-= \left(\lambda_{\min}
-+ \alpha_i(\lambda_{\max}-\lambda_{\min})\right)
-\cdot r_{\text{tangent},i}
+r_{\text{normal},i} = \left(\lambda_{\min} + \alpha_i(\lambda_{\max} - \lambda_{\min})\right) \cdot r_{\text{tangent},i}
 $$
 
 $$
-c_i=v_i-\beta\cdot r_{\text{normal},i}\cdot N_i
+c_i = v_i - \beta \cdot r_{\text{normal},i} \cdot N_i
 $$
 
 where $\lambda_{\min}=0.2$, $\lambda_{\max}=1.0$, $K_{\max}=2.0$, and $\beta=0.9$.
 
-* **Point-in-Ellipsoid Penetration Score**:
+- **Point-in-Ellipsoid Penetration Score**:
 
 $$
-p_{\text{local}}=O_j^{T}(p_i-c_j)
+p_{\text{local}} = O_j^{T}(p_i - c_j)
 $$
 
 $$
-S(p_i,E_j)
-= \max\left(
-0,
-1-\sum_{k=1}^{3}
-\left(
-\frac{p_{\text{local},k}}{r_{j,k}}
-\right)^2
-\right)
+S(p_i, E_j) = \max\left(0, 1 - \sum_{k=1}^{3} \left(\frac{p_{\text{local},k}}{r_{j,k}}\right)^2\right)
 $$
 
-* **Contact Feature Vector** $\mathcal{F}_t$:
+- **Contact Feature Vector** $\mathcal{F}_t$:
 
 $$
-\mathcal{F}_t
-= \left\{
-(i,j^*,S_{\max,i})
-\;\middle|\;
-S_{\max,i}
-= \max_{E_j\in\mathcal{E}_{\text{tgt}}}
-S(p_i,E_j)
-> \epsilon
-\right\}
+\mathcal{F}_t = \left\{(i, j^*, S_{\max,i}) \;\middle|\; S_{\max,i} = \max_{E_j \in \mathcal{E}_{\text{tgt}}} S(p_i, E_j) > \epsilon\right\}
 $$
 
 ---
