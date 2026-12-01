@@ -217,13 +217,13 @@ erDiagram
 - **Tangential Radius** $r_{\text{tangent},i}$:
 
 $$
-r_{\text{tangent},i} = \gamma \cdot \frac{1}{|\mathcal{E}_i|} \sum_{(v_i, v_j) \in \mathcal{E}_i} \|v_j - v_i\|_2, \qquad \gamma = 0.7
+r_{\text{tangent},i} = \gamma \cdot \frac{1}{|\mathcal{E}_i|} \sum_{(v_i, v_j) \in \mathcal{E}_i} \lVert v_j - v_i \rVert_2, \qquad \gamma = 0.7
 $$
 
 - **Local Surface Curvature Score** $\kappa_{ij}$:
 
 $$
-\kappa_{ij} = \frac{|e_{ij} \cdot N_i|}{\|e_{ij} - (e_{ij} \cdot N_i)N_i\|_2 + \epsilon}, \qquad \alpha_i = \mathrm{clamp}\left(\frac{\max_j \kappa_{ij}}{K_{\max}},\; 0,\; 1\right)
+\kappa_{ij} = \frac{|e_{ij} \cdot N_i|}{\lVert e_{ij} - (e_{ij} \cdot N_i)N_i \rVert_2 + \epsilon}, \qquad \alpha_i = \mathrm{clamp}\left(\frac{\max_j \kappa_{ij}}{K_{\max}}, 0, 1\right)
 $$
 
 - **Normal Radius & Inward Center Offset**:
@@ -251,7 +251,7 @@ $$
 - **Contact Feature Vector** $\mathcal{F}_t$:
 
 $$
-\mathcal{F}_t = \left\{(i, j^*, S_{\max,i}) \;\middle|\; S_{\max,i} = \max_{E_j \in \mathcal{E}_{\text{tgt}}} S(p_i, E_j) > \epsilon\right\}
+\mathcal{F}_t = \left\lbrace (i, j^*, S_{\max,i}) \enspace\middle|\enspace S_{\max,i} = \max_{E_j \in \mathcal{E}_{\text{tgt}}} S(p_i, E_j) > \epsilon \right\rbrace
 $$
 
 ---
