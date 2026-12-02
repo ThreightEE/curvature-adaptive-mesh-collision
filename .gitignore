@@ -37,13 +37,7 @@ wandb/
 runs/
 
 # Generated project output
-output/
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.mp4
-*.avi
+docs/media_extracted
 
 # Logs and local configuration
 *.log

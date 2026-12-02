@@ -9,6 +9,8 @@ Computer Vision / Deep Learning Project (RPTU Kaiserslautern & DFKI Department o
 📄 **[Mathematical Formulation (docs/CVDL.pdf)](docs/CVDL.pdf)**  
 📊 **[Defense Presentation Slides (docs/Presentation.pdf)](docs/Presentation.pdf)**
 
+![Interactive 3D Hand Collision & Ellipsoid Proxy Demo](docs/demo.gif)
+
 ---
 
 ## Overview & Motivation
